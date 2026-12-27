@@ -21,9 +21,9 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: node --test test/productForm.test.ts
       - run: npm run build
-        env:
-          GEMINI_API_KEY: local-preview-placeholder
       - name: Check the health endpoint and storefront route
         env:
           NODE_ENV: production
