@@ -1,8 +1,14 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const apiKey = process.env.GEMINI_API_KEY?.trim();
+export const isGeminiConfigured = Boolean(apiKey && apiKey !== 'local-preview-placeholder');
 
 export async function generateProductContent(title: string, affiliateLink: string) {
+  if (!isGeminiConfigured) {
+    throw new Error('Add a Gemini API key to use AI content generation.');
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
   const prompt = `You are an expert e-commerce copywriter.
 
 Your goal is to generate clear, engaging, and easy-to-read product descriptions that sell.
@@ -48,7 +54,8 @@ STYLE: Professional but very accessible. Use simple, everyday English. Focus on 
       },
     });
 
-    return JSON.parse(response.text || '{}');
+    if (!response.text) throw new Error('Gemini returned no product content.');
+    return JSON.parse(response.text);
   } catch (error) {
     console.error("AI Generation Error:", error);
     throw error;
