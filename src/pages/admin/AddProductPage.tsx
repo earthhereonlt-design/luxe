@@ -89,7 +89,8 @@ export default function AddProductPage() {
   };
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.currentTarget.files ?? []);
+    const selectedFiles: FileList | null = event.currentTarget.files;
+    const files = selectedFiles ? Array.from(selectedFiles) : [];
     event.currentTarget.value = '';
     if (files.length === 0 || pending) return;
     setError('');
