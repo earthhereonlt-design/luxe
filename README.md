@@ -19,11 +19,10 @@ Use Node.js 22.12 or later and npm.
 git clone https://github.com/earthhereonlt-design/luxe.git
 cd luxe
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-In PowerShell, copy the template with `Copy-Item .env.example .env.local`. The template contains a placeholder Gemini key for browsing the storefront.
+To enable Gemini or connect Supabase, copy [`.env.example`](.env.example) to `.env.local` and set the appropriate values. In PowerShell, run `Copy-Item .env.example .env.local`. The local catalog and manual product forms work with an empty environment.
 
 Open [http://localhost:3000](http://localhost:3000). Visit `/shop` to browse the catalog. Leave both Supabase variables unset to use sample data and keep catalog changes in the current browser. Open a product to see its detail page and retailer link. The sample catalog runs without a Supabase account.
 
@@ -31,7 +30,7 @@ Open [http://localhost:3000](http://localhost:3000). Visit `/shop` to browse the
 
 | Variable | Purpose |
 | --- | --- |
-| `GEMINI_API_KEY` | A placeholder is sufficient for previewing the storefront. Generating copy requires a valid Gemini key. |
+| `GEMINI_API_KEY` | Optional. Set a valid key to enable AI-assisted copy. |
 | `VITE_SUPABASE_URL` | Supabase project URL for a shared catalog. |
 | `VITE_SUPABASE_ANON_KEY` | Supabase public anon key. Set it together with the project URL. |
 | `PORT` | Optional Express port. Defaults to `3000`. |
@@ -47,9 +46,10 @@ The app uses React, TypeScript, Vite, Tailwind CSS, and Express. [Storefront and
 | `npm run dev` | Start Express with Vite middleware and hot reloading. |
 | `npm run build` | Build the frontend into `dist/`. |
 | `npm start` | Serve the built app with Express when `NODE_ENV=production`. |
-| `npm run lint` | Run the TypeScript check. The legacy Firebase module still references a dependency and configuration file absent from the current repository. |
+| `npm run lint` | Run the TypeScript check. |
+| `node --test test/productForm.test.ts` | Check manual product entry and edit validation. |
 
-[GitHub Actions](https://github.com/earthhereonlt-design/luxe/actions/workflows/ci.yml) builds the app, checks that `/api/health` returns `ok`, and verifies that `/shop` serves the built frontend.
+[GitHub Actions](https://github.com/earthhereonlt-design/luxe/actions/workflows/ci.yml) checks TypeScript and catalog forms, builds the app, checks that `/api/health` returns `ok`, and verifies that `/shop` serves the built frontend.
 
 ## Contributing
 
