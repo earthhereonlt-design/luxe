@@ -158,6 +158,7 @@ export const deleteProduct = async (id: string): Promise<void> => {
   if (isMock) {
     const products = await getProducts();
     const updated = products.filter(p => p.id !== id);
+    if (updated.length === products.length) throw new Error('Product not found');
     localStorage.setItem('luxe_products_v1', JSON.stringify(updated));
     return;
   }
@@ -166,7 +167,9 @@ export const deleteProduct = async (id: string): Promise<void> => {
     const { error } = await supabase
       .from(TABLE_NAME)
       .delete()
-      .eq('id', id);
+      .eq('id', id)
+      .select('id')
+      .single();
 
     if (error) throw error;
   } catch (error) {
