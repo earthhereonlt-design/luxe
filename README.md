@@ -1,5 +1,7 @@
 # LuxeAffiliate
 
+[![CI](https://github.com/earthhereonlt-design/luxe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/earthhereonlt-design/luxe/actions/workflows/ci.yml)
+
 LuxeAffiliate is a storefront prototype for affiliate publishers. It gives creators a place to curate product recommendations, publish individual product pages, and send readers to retailers through affiliate links. A browser-local preview lets contributors explore the catalog before connecting a database.
 
 ## Features
@@ -17,19 +19,13 @@ Use Node.js 22.12 or later and npm.
 git clone https://github.com/earthhereonlt-design/luxe.git
 cd luxe
 npm ci
-```
-
-Create a `.env.local` file in the repository root. Use a placeholder for the Gemini client when trying the storefront without AI generation.
-
-```dotenv
-GEMINI_API_KEY=local-preview-placeholder
-```
-
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Visit `/shop` to browse the catalog. Leave both Supabase variables unset to use sample data and keep catalog changes in the current browser. Express exposes a health endpoint at `/api/health`.
+In PowerShell, copy the template with `Copy-Item .env.example .env.local`. The template contains a placeholder Gemini key for browsing the storefront.
+
+Open [http://localhost:3000](http://localhost:3000). Visit `/shop` to browse the catalog. Leave both Supabase variables unset to use sample data and keep catalog changes in the current browser. Open a product to see its detail page and retailer link. The sample catalog runs without a Supabase account.
 
 ## Configuration
 
@@ -50,7 +46,10 @@ The app uses React, TypeScript, Vite, Tailwind CSS, and Express. [Storefront and
 | --- | --- |
 | `npm run dev` | Start Express with Vite middleware and hot reloading. |
 | `npm run build` | Build the frontend into `dist/`. |
+| `npm start` | Serve the built app with Express when `NODE_ENV=production`. |
 | `npm run lint` | Run the TypeScript check. The legacy Firebase module still references a dependency and configuration file absent from the current repository. |
+
+[GitHub Actions](https://github.com/earthhereonlt-design/luxe/actions/workflows/ci.yml) builds the app, checks that `/api/health` returns `ok`, and verifies that `/shop` serves the built frontend.
 
 ## Contributing
 
