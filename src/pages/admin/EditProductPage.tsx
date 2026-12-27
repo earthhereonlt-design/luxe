@@ -46,7 +46,7 @@ export default function EditProductPage() {
         if (!active) return;
         if (!product) throw new Error('Product unavailable');
         setFormData(product);
-        setLoadedProductId(product.id);
+        setLoadedProductId(id);
         setPriceText(String(product.price ?? ''));
         setTagsText(product.tags?.join(', ') ?? '');
       } catch (error) {
